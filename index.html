@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio | Webエンジニア / コーダー</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="フロントエンドからバックエンドまで対応できるWebエンジニア兼コーダーのポートフォリオサイトです。" />
+  <style>
+    /* ====== Base ====== */
+    :root {
+      --bg: #ffffff;
+      --fg: #111111;
+      --fg-muted: #555555;
+      --border: #e5e5e5;
+      --accent: #0070f3;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.7;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* ====== Layout ====== */
+    header {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(10px);
+      z-index: 10;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-title {
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 1rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--fg-muted);
+    }
+
+    nav a:hover {
+      color: var(--fg);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    section {
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--fg-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .section-lead {
+      color: var(--fg-muted);
+      max-width: 40rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ====== Hero ====== */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .hero-sub {
+      color: var(--fg-muted);
+      max-width: 40rem;
+      margin: 0.5rem 0 1.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.65rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: #f8f8f8;
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease,
+        box-shadow 0.1s ease;
+    }
+
+    .btn-primary {
+      background: var(--fg);
+      color: #ffffff;
+      border-color: var(--fg);
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      text-decoration: none;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+    }
+
+    .hero-meta span {
+      display: inline-block;
+    }
+
+    /* ====== Grid blocks ====== */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .grid-2.reverse {
+      grid-template-columns: 1fr 1.2fr;
+    }
+
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.2rem 1.4rem;
+    }
+
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.5rem 0 0;
+      padding: 0;
+      list-style: none;
+      font-size: 0.8rem;
+    }
+
+    .tag {
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.7rem;
+      color: var(--fg-muted);
+      background: #fafafa;
+    }
+
+    /* ====== Lists / text ====== */
+    .skill-columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-title {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .skill-list {
+      margin: 0;
+      padding-left: 1.1rem;
+      font-size: 0.95rem;
+      color: var(--fg-muted);
+    }
+
+    .work-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+
+    .work-item-title {
+      font-weight: 600;
+    }
+
+    .work-meta {
+      font-size: 0.85rem;
+      color: var(--fg-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .process-list {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--fg-muted);
+      font-size: 0.95rem;
+    }
+
+    .process-list li + li {
+      margin-top: 0.4rem;
+    }
+
+    .about-body {
+      color: var(--fg-muted);
+      max-width: 42rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      margin: 0.75rem 0 0;
+      padding: 0;
+      font-size: 0.95rem;
+    }
+
+    .contact-list li + li {
+      margin-top: 0.25rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 1.25rem;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--fg-muted);
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+      }
+
+      section {
+        padding: 2.25rem 0;
+      }
+
+      .grid-2,
+      .grid-2.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .skill-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ====== Header ====== -->
+  <header>
+    <div class="header-inner">
+      <div class="site-title">PORTFOLIO</div>
+      <nav aria-label="メインメニュー">
+        <ul>
+          <li><a href="#works">WORKS</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#contact">CONTACT</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Main ====== -->
+  <main>
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div>
+        <p class="section-label">Hello</p>
+        <h1 class="hero-title">
+          フロントエンドからバックエンドまで対応できる<br />
+          Webエンジニア兼コーダーです。
+        </h1>
+        <p class="hero-sub">
+          デザインカンプに忠実なコーディングと、C#＋SQL Server を中心とした<br />
+          業務システム開発の経験を活かし、「動く」「使える」Webをつくります。
+        </p>
+        <div class="hero-actions">
+          <a href="#works" class="btn btn-primary">制作実績を見る</a>
+          <a href="#skills" class="btn">できることを見る</a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <span><strong>名前：</strong> S.N</span>
+        <span><strong>ロール：</strong> Webエンジニア / コーダー</span>
+        <span><strong>得意領域：</strong> HTML/CSS/JavaScript / C# / SQL Server</span>
+      </div>
+    </section>
+
+    <!-- What I Do / Skills -->
+    <section id="skills">
+      <p class="section-label">What I Do</p>
+      <h2 class="section-title">できることとスキル</h2>
+      <p class="section-lead">
+        デザインデータやワイヤーをもとに、HTML / CSS / JavaScript での実装を行います。<br />
+        また、C#・PHP・Java といったサーバーサイド開発や SQL Server / MySQL を用いた<br />
+        DBまわりの実装・保守も対応可能です。画像の合成・レタッチなど、Web用の<br />
+        ビジュアル調整もあわせて行えます。
+      </p>
+
+      <div class="skill-columns">
+        <div>
+          <div class="skill-title">Frontend</div>
+          <ul class="skill-list">
+            <li>HTML5 / CSS3 / JavaScript（ES6）</li>
+            <li>レスポンシブ対応・シンプルなアニメーション実装</li>
+            <li>デザインカンプに忠実なコーディング</li>
+          </ul>
+        </div>
+        <div>
+          <div class="skill-title">Backend</div>
+          <ul class="skill-list">
+            <li>C# / .NET ＋ SQL Server（業務アプリ保守・開発）</li>
+            <li>PHP / Java / MySQL の使用経験</li>
+            <li>既存システムの改修・機能追加</li>
+          </ul>
+        </div>
+        <div>
+          <div class="skill-title">Image Editing</div>
+          <ul class="skill-list">
+            <li>Photoshop を用いた画像合成・レタッチ</li>
+            <li>Web向け画像最適化（サイズ調整・圧縮）</li>
+          </ul>
+        </div>
+        <div>
+          <div class="skill-title">Others</div>
+          <ul class="skill-list">
+            <li>デザインカンプからの実装</li>
+            <li>UI/UXの基礎的な理解</li>
+            <li>小規模〜中規模の画面追加・改修</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works -->
+    <section id="works">
+      <p class="section-label">Works</p>
+      <h2 class="section-title">制作実績・サンプル</h2>
+      <p class="section-lead">
+        契約の都合上、実案件の画面は公開しておりませんが、担当してきた業務や、<br />
+        架空案件として作成したサンプルを通して、コーディングや実装のスタイルを紹介します。
+      </p>
+
+      <div class="work-list">
+        <article class="card">
+          <div class="work-item-title">業務システム向けWeb画面の実装・改修（非公開案件）</div>
+          <div class="work-meta">C# / .NET / SQL Server</div>
+          <p class="card-sub">
+            既存の業務アプリケーションに対して、画面の改修・機能追加・不具合修正などを担当しました。
+            入力フォームや一覧画面のUI調整、バリデーションの実装、SQLを用いたデータ取得・更新処理などを行っています。
+            契約の都合上、実際の画面やコードは非公開としています。
+          </p>
+          <ul class="tag-list">
+            <li class="tag">業務アプリ保守</li>
+            <li class="tag">C# / .NET</li>
+            <li class="tag">SQL Server</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="work-item-title">カフェサイトLP（架空案件）</div>
+          <div class="work-meta">HTML / CSS / JavaScript</div>
+          <p class="card-sub">
+            Figmaのフリーテンプレートをベースに制作した架空のカフェサイトLPです。
+            白と黒をベースに、写真が引き立つシンプルなレイアウトで実装しています。
+            スクロール時のフェードインアニメーションや、スマホ・タブレット向けのレスポンシブ対応を行いました。
+          </p>
+          <ul class="tag-list">
+            <li class="tag">LPコーディング</li>
+            <li class="tag">レスポンシブ</li>
+            <li class="tag">アニメーション</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="work-item-title">本ポートフォリオサイト</div>
+          <div class="work-meta">HTML / CSS</div>
+          <p class="card-sub">
+            自身のスキル・経験を整理するために制作した1ページ構成のポートフォリオサイトです。
+            シンプルな構成で読みやすさを意識しつつ、セクションごとに情報を整理しています。
+            GitHub Pagesで公開し、コード管理もあわせて行っています。
+          </p>
+          <ul class="tag-list">
+            <li class="tag">ポートフォリオ</li>
+            <li class="tag">LP構成</li>
+            <li class="tag">GitHub Pages</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section id="process">
+      <p class="section-label">Process</p>
+      <h2 class="section-title">制作の進め方</h2>
+      <p class="section-lead">
+        「デザイン通りに動くものをつくる」ことと、「既存システムとの整合性」を意識して進めます。
+      </p>
+
+      <ul class="process-list">
+        <li>
+          <strong>1. ヒアリング・要件整理</strong><br />
+          目的・ターゲット・必要なページ構成などを確認し、制約条件（既存システム、運用ルールなど）を整理します。
+        </li>
+        <li>
+          <strong>2. デザインの受け取り or 画面構成案の提案</strong><br />
+          デザインカンプをもとに実装内容を確認し、必要に応じて簡単な画面構成案を作成します。
+        </li>
+        <li>
+          <strong>3. コーディング</strong><br />
+          HTML / CSS / JavaScript で、デザインと挙動を実装します。既存デザインに忠実であること、
+          後から修正しやすいコードを書くことを意識しています。
+        </li>
+        <li>
+          <strong>4. 動作確認・修正</strong><br />
+          PC・スマホでの表示や基本的なブラウザチェックを行い、レイアウト崩れや動作不具合を修正します。
+        </li>
+        <li>
+          <strong>5. 納品</strong><br />
+          ファイル一式、またはGitリポジトリ経由で納品します。必要に応じて簡易なドキュメントも用意します。
+        </li>
+      </ul>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <p class="section-label">About</p>
+      <h2 class="section-title">自己紹介</h2>
+      <div class="about-body">
+        <p>
+          業務アプリケーションの保守・開発（C# ＋ SQL Server）をメインに、Webサイトの
+          HTML / CSS / JavaScript による実装も行っています。バックエンドの構造を理解したうえで、
+          「無理のない仕様・実装」を意識したフロントエンド開発を得意としています。
+        </p>
+        <p>
+          画像合成・レタッチも趣味と実務で経験しており、必要なバナーや簡易なビジュアル調整など、
+          デザインと実装の間をつなぐような作業も対応可能です。小さな改善や画面の調整などを積み重ねていくことが好きです。
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">お問い合わせ</h2>
+      <p class="section-lead">
+        お仕事のご相談・お問い合わせは、以下よりご連絡ください。
+      </p>
+      <ul class="contact-list">
+        <li>メール：<a href="mailto:neo_sn@hotmail.com">neo_sn@hotmail.com</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- ====== Footer ====== -->
+  <footer>
+    &copy; 2025 S.N. All rights reserved.
+  </footer>
+</body>
+</html>
