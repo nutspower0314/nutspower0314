@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Cafe Sample LP</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --bg: #ffffff;
+            --fg: #111111;
+            --fg-muted: #666666;
+            --border: #e5e5e5;
+            --accent: #c48a4a;
+            --media-bg-layer: linear-gradient(135deg, rgba(0, 0, 0, 0.04), rgba(0, 0, 0, 0.02));
+        }
+
+        .media-box {
+            width: 100%;
+            aspect-ratio: 4 / 3;
+            border-radius: 1.25rem;
+            border: 1px solid var(--border);
+            background-image: var(--media-bg-layer);
+            background-size: cover;
+            background-position: center;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            color: var(--fg);
+            background: var(--bg);
+            line-height: 1.7;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            z-index: 10;
+        }
+
+        .header-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: 0.95rem;
+        }
+
+        nav ul {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            display: flex;
+            gap: 1rem;
+            font-size: 0.9rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--fg-muted);
+        }
+
+        nav a:hover {
+            color: var(--fg);
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 2.5rem 1.25rem 3.5rem;
+        }
+
+        section {
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--fg-muted);
+            margin-bottom: 0.5rem;
+        }
+
+        h1,
+        h2 {
+            margin: 0 0 1rem;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 3vw, 2.6rem);
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+        }
+
+        p.lead {
+            color: var(--fg-muted);
+            max-width: 40rem;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-copy {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .hero-tagline {
+            font-size: 0.85rem;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.7rem 1.6rem;
+            border-radius: 999px;
+            border: 1px solid var(--accent);
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.95rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+            width: fit-content;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            text-decoration: none;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-photo {
+            background-image: var(--media-bg-layer), url("img/sample_cafe.png");
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            padding: 1.4rem;
+            background: #fcfcfc;
+        }
+
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-text {
+            font-size: 0.95rem;
+            color: var(--fg-muted);
+        }
+
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .menu-list li {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.35rem 0;
+            border-bottom: 1px dashed var(--border);
+        }
+
+        .menu-list li span.price {
+            color: var(--fg-muted);
+        }
+
+        .access-block {
+            font-size: 0.95rem;
+            color: var(--fg-muted);
+        }
+
+        .access-map {
+            background-image: var(--media-bg-layer), url("img/sample_map.png");
+        }
+
+        .cta {
+            text-align: center;
+        }
+
+        .cta p {
+            color: var(--fg-muted);
+            max-width: 32rem;
+            margin: 0.5rem auto 1.5rem;
+        }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 1.2rem 1.25rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--fg-muted);
+        }
+
+        .fadein {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fadein.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+            }
+
+            main {
+                padding-top: 1.5rem;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2.3rem 0;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            h1 {
+                font-size: 1.8rem;
+                line-height: 1.35;
+            }
+
+            h2 {
+                font-size: 1.3rem;
+            }
+
+            p.lead {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0.6rem;
+            }
+
+            .btn,
+            .btn-outline {
+                width: 100%;
+                justify-content: center;
+            }
+
+            section {
+                padding: 2rem 0;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+
+            .grid-2 {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .media-box {
+                border-radius: 1rem;
+                margin-top: 0.5rem;
+            }
+
+            .cta .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="logo">CAFE SAMPLE</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">ABOUT</a></li>
+                    <li><a href="#menu">MENU</a></li>
+                    <li><a href="#access">ACCESS</a></li>
+                    <li><a href="#reserve">RESERVE</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section id="top">
+            <div class="hero">
+                <div class="hero-copy">
+                    <div class="hero-tagline">SPECIALTY COFFEE & BAKERY</div>
+                    <h1>毎日飲みたくなる、<br>やさしい一杯を。</h1>
+                    <p class="lead">
+                        駅から徒歩3分の小さなロースタリーカフェ。自家焙煎コーヒーと焼き立てのスコーンで、
+                        ほっと一息つける時間をご用意しています。
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#reserve" class="btn">Web予約はこちら</a>
+                        <a href="#menu" class="btn btn-outline">メニューを見る</a>
+                    </div>
+                </div>
+                <div class="media-box hero-photo" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <p class="section-label">About</p>
+            <h2>カフェについて</h2>
+            <p class="lead">
+                毎日通っても飽きない、生活の一部のようなカフェを目指しています。<br />
+                産地の個性が引き立つシングルオリジンと、ふだん使いにちょうどいいブレンドコーヒーをご用意しています。
+            </p>
+            <div class="grid-2">
+                <div class="card fadein">
+                    <div class="card-title">こだわりの豆と焙煎</div>
+                    <p class="card-text">
+                        すべてのコーヒー豆は、専任のロースターが少量ずつ焙煎。豆ごとに温度と時間を調整し、甘みと香りを最大限に引き出しています。
+                    </p>
+                </div>
+                <div class="card fadein">
+                    <div class="card-title">焼き立てのスコーン</div>
+                    <p class="card-text">
+                        毎朝店内で焼き上げるスコーンは、コーヒーとの相性を考えた素朴な味わい。テイクアウトもご利用いただけます。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu -->
+        <section id="menu" class="fadein">
+            <p class="section-label">Menu</p>
+            <h2>おすすめメニュー</h2>
+            <div class="grid-2">
+                <div>
+                    <h3>Drink</h3>
+                    <ul class="menu-list">
+                        <li><span>ハンドドリップコーヒー</span><span class="price">¥550</span></li>
+                        <li><span>カフェラテ</span><span class="price">¥600</span></li>
+                        <li><span>カフェモカ</span><span class="price">¥620</span></li>
+                        <li><span>自家製レモネード</span><span class="price">¥580</span></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Food</h3>
+                    <ul class="menu-list">
+                        <li><span>プレーンスコーン</span><span class="price">¥320</span></li>
+                        <li><span>チョコチップスコーン</span><span class="price">¥360</span></li>
+                        <li><span>本日のケーキ</span><span class="price">¥580</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Access -->
+        <section id="access" class="fadein">
+            <p class="section-label">Access</p>
+            <h2>アクセス</h2>
+            <div class="grid-2">
+                <div class="access-block">
+                    <p>
+                        ○○駅 東口より徒歩3分。静かな路地裏にある、小さなカフェです。<br>
+                        平日はテイクアウト、休日はゆっくりとお過ごしいただくお客様が多くご来店されます。
+                    </p>
+                    <p>
+                        〒000-0000 北海道○○区○○ 1-2-3<br>
+                        営業時間：10:00〜19:00 / 定休日：水曜
+                    </p>
+                </div>
+                <div class="media-box access-map" aria-hidden="true"></div>
+            </div>
+        </section>
+
+        <!-- Reserve -->
+        <section id="reserve">
+            <p class="section-label">Reserve</p>
+            <h2>ご予約</h2>
+            <div class="cta">
+                <p>
+                    お席のご予約はお電話、またはWebフォームにて承っております。<br>
+                    少人数でのご利用や、テイクアウトの事前注文もお気軽にご相談ください。
+                </p>
+                <a href="#" class="btn">Web予約フォーム（ダミー）</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        Cafe Sample LP / Coding Demo
+    </footer>
+    <script>
+        function smoothScroll(target, duration) {
+            const start = window.pageYOffset;
+            const targetPosition = target.getBoundingClientRect().top;
+            const startTime = performance.now();
+
+            function ease(t) {
+                // イージング（ゆっくり・滑らか）
+                return t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
+            }
+
+            function animation(currentTime) {
+                const timeElapsed = currentTime - startTime;
+                const progress = Math.min(timeElapsed / duration, 1);
+                const easeProgress = ease(progress);
+
+                window.scrollTo(0, start + targetPosition * easeProgress);
+
+                if (progress < 1) requestAnimationFrame(animation);
+            }
+
+            requestAnimationFrame(animation);
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                const target = document.querySelector(targetId);
+                if (!target) return;
+
+                e.preventDefault();
+                smoothScroll(target, 900);   // スクロール速度調整可能
+            });
+        });
+
+        const fadeTargets = document.querySelectorAll('.fadein');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            },
+            { threshold: 0.2 }
+        );
+
+        fadeTargets.forEach(el => observer.observe(el));
+    </script>
+</body>
+
+</html>
